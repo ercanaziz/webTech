@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Kampüs Etkinlikleri API",
+    "description": "Sprint 7 - Express REST API istekleri (2311012048)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" }
+  ],
+  "item": [
+    {
+      "name": "1 - GET /health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] }
+      },
+      "response": []
+    },
+    {
+      "name": "2 - GET /events",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/events", "host": ["{{baseUrl}}"], "path": ["events"] }
+      },
+      "response": []
+    },
+    {
+      "name": "3 - GET /events/event-2 (200)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/events/event-2", "host": ["{{baseUrl}}"], "path": ["events", "event-2"] }
+      },
+      "response": []
+    },
+    {
+      "name": "4 - GET /events/yok (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": { "raw": "{{baseUrl}}/events/yok", "host": ["{{baseUrl}}"], "path": ["events", "yok"] }
+      },
+      "response": []
+    },
+    {
+      "name": "5 - POST /events (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Siber Güvenlik Farkındalık Günü\",\n  \"category\": \"Seminer\",\n  \"capacity\": 80,\n  \"date\": \"2026-12-22\",\n  \"time\": \"11:00\",\n  \"location\": \"Rektörlük Konferans Salonu\",\n  \"description\": \"Oltalama, parola yönetimi ve iki adımlı doğrulama üzerine uygulamalı oturum.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/events", "host": ["{{baseUrl}}"], "path": ["events"] }
+      },
+      "response": []
+    },
+    {
+      "name": "6 - POST /events eksik alan (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Sadece başlık var\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": { "raw": "{{baseUrl}}/events", "host": ["{{baseUrl}}"], "path": ["events"] }
+      },
+      "response": []
+    }
+  ]
+}
