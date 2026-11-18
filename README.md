@@ -37,7 +37,7 @@ Geliştirme adresi `http://localhost:5173`. Üretim derlemesi için `npm run bui
 | `sprint2/` | CSS ve responsive tasarım (`css/2311012048.css`) |
 | `sprint3/` | JavaScript ve DOM: `js/data.js` verisi, arama ve kategori filtresi, `?id=` ile detay, form doğrulama |
 | `frontend/` | Sprint 4–6 ve vize: Vite + React + TypeScript, React Router, Context |
-| `backend/` | Sprint 7: Express REST API (`/health`, `/events`); ayrıntı `backend/README.md` |
+| `backend/` | Sprint 7–8: Express REST API (`/health`, `/events`), MongoDB + Mongoose; ayrıntı `backend/README.md` |
 
 ## frontend/src yapısı
 
@@ -61,6 +61,6 @@ Geliştirme adresi `http://localhost:5173`. Üretim derlemesi için `npm run bui
 
 ## Teknolojiler
 
-Vite, React 19, TypeScript, React Router 7. Veri bu aşamada bellekte tutulur; sayfa yenilenince başlangıç verisine döner. Kalıcı kayıt ve gerçek giriş backend sprintlerinde gelecek.
+Frontend: Vite, React 19, TypeScript, React Router 7. Backend: Node.js, Express 5, MongoDB, Mongoose. Frontend bu aşamada kendi belleğindeki veriyle çalışır; API bağlantısı sonraki sprintlerde gelecek.
 
 Ercan Aziz · 2311012048

@@ -1,11 +1,12 @@
 {
   "info": {
     "name": "Kampüs Etkinlikleri API",
-    "description": "Sprint 7 - Express REST API istekleri (2311012048)",
+    "description": "Sprint 8 - MongoDB ve Mongoose (2311012048). Önce 2. isteği gönderin: listedeki ilk kaydın _id değerini eventId değişkenine yazar, 3. istek onu kullanır.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl", "value": "http://localhost:3000" }
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "eventId", "value": "" }
   ],
   "item": [
     {
@@ -19,6 +20,20 @@
     },
     {
       "name": "2 - GET /events",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const list = pm.response.json();",
+              "if (Array.isArray(list) && list.length > 0) {",
+              "  pm.collectionVariables.set(\"eventId\", list[0]._id);",
+              "}"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [],
@@ -27,11 +42,11 @@
       "response": []
     },
     {
-      "name": "3 - GET /events/event-2 (200)",
+      "name": "3 - GET /events/:id (200)",
       "request": {
         "method": "GET",
         "header": [],
-        "url": { "raw": "{{baseUrl}}/events/event-2", "host": ["{{baseUrl}}"], "path": ["events", "event-2"] }
+        "url": { "raw": "{{baseUrl}}/events/{{eventId}}", "host": ["{{baseUrl}}"], "path": ["events", "{{eventId}}"] }
       },
       "response": []
     },
