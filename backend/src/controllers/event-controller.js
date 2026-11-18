@@ -1,45 +1,55 @@
-import { events } from "../data/events.js";
+import mongoose from "mongoose";
+import { Event } from "../models/event-model.js";
+
+const notFound = (res) =>
+  res.status(404).json({ error: { message: "Event not found" } });
 
 // GET /events  (?category=Atölye isteğe bağlı)
-export function getEvents(req, res) {
-  const { category } = req.query;
-  const list = category
-    ? events.filter((e) => e.category === category)
-    : events;
-  res.json(list);
+export async function getEvents(req, res, next) {
+  try {
+    const { category } = req.query;
+    const filter = category ? { category } : {};
+
+    // Tarihi yakın olan üstte
+    const events = await Event.find(filter).sort({ date: 1, time: 1 });
+    res.json(events);
+  } catch (err) {
+    next(err);
+  }
 }
 
 // GET /events/:id
-export function getEventById(req, res) {
-  const event = events.find((e) => e.id === req.params.id);
-  if (!event) {
-    return res.status(404).json({ error: { message: "Event not found" } });
+export async function getEventById(req, res, next) {
+  try {
+    const { id } = req.params;
+
+    // "yok" gibi biçimi bozuk id'ler veritabanına sorulmadan 404 alır;
+    // bu kontrol olmasa Mongoose CastError fırlatır ve yanıt 500 olurdu
+    if (!mongoose.isValidObjectId(id)) {
+      return notFound(res);
+    }
+
+    const event = await Event.findById(id);
+    if (!event) {
+      return notFound(res);
+    }
+
+    res.json(event);
+  } catch (err) {
+    next(err);
   }
-  res.json(event);
 }
 
 // POST /events
-export function createEvent(req, res) {
-  const { title, category, capacity, date, time, location, description } =
-    req.body ?? {};
-
-  if (!title || !category || !date) {
-    return res.status(400).json({
-      error: { message: "title, category and date are required" },
-    });
+export async function createEvent(req, res, next) {
+  try {
+    // Zorunlu alan, uzunluk ve kategori kontrolünü schema yapar
+    const event = await Event.create(req.body ?? {});
+    res.status(201).json(event);
+  } catch (err) {
+    if (err.name === "ValidationError") {
+      return res.status(400).json({ error: { message: err.message } });
+    }
+    next(err);
   }
-
-  const newEvent = {
-    id: `event-${Date.now()}`,
-    title,
-    category,
-    capacity: Number(capacity) || 0,
-    date,
-    time: time ?? "",
-    location: location ?? "",
-    description: description ?? "",
-  };
-
-  events.push(newEvent);
-  res.status(201).json(newEvent);
 }
