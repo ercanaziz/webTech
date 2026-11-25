@@ -37,7 +37,7 @@ Geliştirme adresi `http://localhost:5173`. Üretim derlemesi için `npm run bui
 | `sprint2/` | CSS ve responsive tasarım (`css/2311012048.css`) |
 | `sprint3/` | JavaScript ve DOM: `js/data.js` verisi, arama ve kategori filtresi, `?id=` ile detay, form doğrulama |
 | `frontend/` | Sprint 4–6 ve vize: Vite + React + TypeScript, React Router, Context |
-| `backend/` | Sprint 7–8: Express REST API (`/health`, `/events`), MongoDB + Mongoose; ayrıntı `backend/README.md` |
+| `backend/` | Sprint 7–9: Express REST API, MongoDB + Mongoose; etkinlik ekleme, güncelleme, silme, arama ve yaklaşan etkinlikler; ayrıntı `backend/README.md` |
 
 ## frontend/src yapısı
 
