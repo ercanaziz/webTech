@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import { formatDate, parseDate } from "../utils/date.js";
 
 // Frontend'deki kategori listesiyle aynı
 export const CATEGORIES = ["Seminer", "Atölye", "Söyleşi", "Yarışma"];
@@ -23,10 +24,13 @@ const eventSchema = new mongoose.Schema(
       min: 0,
       default: 0,
     },
-    // "2026-12-01" biçiminde metin; sıralama alfabetik olarak da doğru çalışır
+    // İstekte "15-10-2026" gelir (set), veritabanında Date durur,
+    // yanıtta yine "15-10-2026" gider (get)
     date: {
-      type: String,
+      type: Date,
       required: true,
+      set: parseDate,
+      get: formatDate,
     },
     time: {
       type: String,
@@ -44,8 +48,13 @@ const eventSchema = new mongoose.Schema(
       default: "",
     },
   },
-  // createdAt ve updatedAt alanlarını Mongoose kendisi ekler
-  { timestamps: true }
+  {
+    // createdAt ve updatedAt alanlarını Mongoose kendisi ekler
+    timestamps: true,
+    // JSON'a çevrilirken getter'lar çalışsın; _id'nin kopyası olan "id" eklenmesin
+    toJSON: { getters: true },
+    id: false,
+  }
 );
 
 // Model adı "Event" -> MongoDB'de collection adı "events"

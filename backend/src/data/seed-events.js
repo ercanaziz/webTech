@@ -1,12 +1,13 @@
 // Veritabanına yüklenecek başlangıç verisi (npm run seed).
 // id alanı yok: her kayda MongoDB kendi _id değerini verir.
+// Tarihler "GG-AA-YYYY"; ilk ikisi bilerek geçmişte, /events/upcoming onları elesin diye.
 
 export const seedEvents = [
   {
     title: "Gömülü Sistemler Günü",
     category: "Seminer",
     capacity: 90,
-    date: "2026-11-24",
+    date: "10-11-2026",
     time: "13:00",
     location: "Mühendislik Fakültesi D Blok Amfi 2",
     description:
@@ -16,7 +17,7 @@ export const seedEvents = [
     title: "Git ve GitHub ile Takım Çalışması",
     category: "Atölye",
     capacity: 24,
-    date: "2026-11-27",
+    date: "18-11-2026",
     time: "09:30",
     location: "Bilgisayar Mühendisliği Lab 4",
     description:
@@ -26,7 +27,7 @@ export const seedEvents = [
     title: "Açık Kaynağa Nasıl Katkı Verilir?",
     category: "Söyleşi",
     capacity: 60,
-    date: "2026-12-02",
+    date: "02-12-2026",
     time: "15:30",
     location: "Merkez Kütüphane Konferans Salonu",
     description:
@@ -36,7 +37,7 @@ export const seedEvents = [
     title: "Veri Görselleştirme Semineri",
     category: "Seminer",
     capacity: 120,
-    date: "2026-12-08",
+    date: "08-12-2026",
     time: "10:00",
     location: "İktisadi ve İdari Bilimler Fakültesi Salon B",
     description:
@@ -46,7 +47,7 @@ export const seedEvents = [
     title: "Linux Komut Satırı Atölyesi",
     category: "Atölye",
     capacity: 30,
-    date: "2026-12-11",
+    date: "11-12-2026",
     time: "14:00",
     location: "Bilgisayar Mühendisliği Lab 1",
     description:
@@ -56,7 +57,7 @@ export const seedEvents = [
     title: "48 Saat Oyun Geliştirme Maratonu",
     category: "Yarışma",
     capacity: 50,
-    date: "2026-12-19",
+    date: "19-12-2026",
     time: "18:00",
     location: "Teknokent Kuluçka Merkezi",
     description:
