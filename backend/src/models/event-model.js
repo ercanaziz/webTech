@@ -47,6 +47,12 @@ const eventSchema = new mongoose.Schema(
       maxlength: 500,
       default: "",
     },
+    // Etkinliği oluşturan kullanıcının _id'si. Body'den değil token'dan gelir.
+    owner: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      required: true,
+    },
   },
   {
     // createdAt ve updatedAt alanlarını Mongoose kendisi ekler

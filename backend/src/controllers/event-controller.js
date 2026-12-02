@@ -3,11 +3,24 @@ import { Event } from "../models/event-model.js";
 import { todayStart } from "../utils/date.js";
 
 // İstemcinin değiştiremeyeceği alanlar
-const KORUNAN_ALANLAR = ["_id", "createdAt", "updatedAt", "__v"];
+const KORUNAN_ALANLAR = ["_id", "owner", "createdAt", "updatedAt", "__v"];
 
 // Aynı 404 yanıtı tek yerde
 function notFound(res) {
   return res.status(404).json({ error: { message: "Event not found" } });
+}
+
+// Token geçerli ama etkinlik başkasının: "seni tanıyorum ama bu senin değil"
+function forbidden(res) {
+  return res
+    .status(403)
+    .json({ error: { message: "You are not the owner of this event" } });
+}
+
+// owner bir ObjectId nesnesi, req.user.id bir metin; === her zaman "farklı" der.
+// equals ikisini aynı türe çevirip karşılaştırır.
+function sahibiMi(event, user) {
+  return event.owner != null && event.owner.equals(user.id);
 }
 
 function badRequest(res, message) {
@@ -77,11 +90,13 @@ export async function getEventById(req, res, next) {
   }
 }
 
-// POST /events
+// POST /events (token gerekli)
 export async function createEvent(req, res, next) {
   try {
+    // owner token'dan gelir. Sıra önemli: önce body, sonra owner yazıldığı için
+    // body'de sahte bir "owner" olsa bile bizim yazdığımız kazanır.
     // Zorunlu alan, uzunluk, kategori ve tarih kontrolünü schema yapar
-    const event = await Event.create(req.body ?? {});
+    const event = await Event.create({ ...(req.body ?? {}), owner: req.user.id });
     res.status(201).json(event);
   } catch (err) {
     if (isClientError(err)) return badRequest(res, err.message);
@@ -89,11 +104,17 @@ export async function createEvent(req, res, next) {
   }
 }
 
-// PATCH /events/:id: sadece gönderilen alanlar değişir
+// PATCH /events/:id (token gerekli): sadece gönderilen alanlar değişir
 export async function updateEvent(req, res, next) {
   try {
     const { id } = req.params;
     if (!mongoose.isValidObjectId(id)) return notFound(res);
+
+    // Önce bul, sonra sor: etkinlik yoksa 404, varsa ama başkasınınsa 403.
+    // Değiştirmeden önce bakılır; sonra bakılırsa iş işten geçmiş olur.
+    const mevcut = await Event.findById(id);
+    if (!mevcut) return notFound(res);
+    if (!sahibiMi(mevcut, req.user)) return forbidden(res);
 
     const body = req.body ?? {};
     if (Object.keys(body).length === 0) {
@@ -120,14 +141,17 @@ export async function updateEvent(req, res, next) {
   }
 }
 
-// DELETE /events/:id
+// DELETE /events/:id (token gerekli)
 export async function deleteEvent(req, res, next) {
   try {
     const { id } = req.params;
     if (!mongoose.isValidObjectId(id)) return notFound(res);
 
-    const event = await Event.findByIdAndDelete(id);
+    const event = await Event.findById(id);
     if (!event) return notFound(res); // aynı kaydı ikinci kez silme de buraya düşer
+    if (!sahibiMi(event, req.user)) return forbidden(res);
+
+    await event.deleteOne();
 
     // 204 yanıtının gövdesi olmaz
     res.status(204).end();
