@@ -38,6 +38,7 @@ Seed önce siler, sonra ekler; kaç kez çalıştırılırsa çalıştırılsın
 | `MONGODB_URI` | `mongodb://127.0.0.1:27017/kampus` | MongoDB bağlantı adresi; sonundaki `kampus` veritabanı adıdır |
 | `JWT_SECRET` | uzun rastgele bir değer | Token'ları imzalayan gizli anahtar |
 | `JWT_EXPIRES_IN` | `1h` | Token'ın geçerlilik süresi; dolunca istek `401` alır ve yeniden giriş gerekir |
+| `CORS_ORIGIN` | `http://localhost:5173` | API'ye tarayıcıdan istek atmasına izin verilen tek adres (frontend); sonunda `/` olmadan, harfi harfine aynı yazılır |
 
 `MONGODB_URI` ya da `JWT_SECRET` tanımlı değilse ya da veritabanına bağlanılamazsa sunucu açılmaz, terminale nedenini yazıp kapanır. Secret için kodda yedek bir değer yoktur; her yerde `process.env.JWT_SECRET` okunur.
 
