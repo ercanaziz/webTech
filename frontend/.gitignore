@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Ortam değişkenleri: gerçek değerler repoya girmez, örneği .env.example
+.env
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
