@@ -502,3 +502,33 @@ nav a[aria-current="page"] {
         font-weight: 700;
     }
 }
+
+/* ---------- Sprint 11: oturum menüsü ve durum mesajları ---------- */
+nav {
+    align-items: center;
+}
+
+.menu-kullanici {
+    color: #ffffff;
+    font-weight: bold;
+    margin-left: auto;
+    padding: var(--bosluk-s) 0;
+}
+
+.menu-cikis {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.yukleniyor {
+    font-style: italic;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.form .kutu {
+    margin-top: 0;
+}
