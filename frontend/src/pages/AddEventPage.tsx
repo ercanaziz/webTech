@@ -17,16 +17,20 @@ function AddEventPage() {
   const { addEvent } = useEvents();
   const navigate = useNavigate();
 
+  // addEvent API yanıtını bekler. Başarılıysa yönetim sayfasına geçilir;
+  // hata fırlarsa (401, 400...) EventForm yakalar ve üstünde mesaj gösterir.
+  async function handleSubmit(data: EventFormData) {
+    await addEvent(data);
+    navigate("/admin");
+  }
+
   return (
     <>
       <h2 className="bolum-baslik">Etkinlik Ekle</h2>
       <EventForm
         initialData={emptyForm}
         submitText="Kaydet"
-        onSubmit={(data) => {
-          addEvent(data);
-          navigate("/admin");
-        }}
+        onSubmit={handleSubmit}
       />
     </>
   );

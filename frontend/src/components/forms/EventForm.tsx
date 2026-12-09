@@ -1,18 +1,27 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { ChangeEvent, FormEvent } from "react";
+import { CATEGORIES } from "../../types/campus-event";
 import type { EventFormData, EventFormErrors } from "../../types/campus-event";
-import { categories } from "../../data/events";
 import { validateEvent } from "../../utils/validate-event";
+import { getErrorMessage } from "../../api/client";
+import { ErrorMessage } from "../common/StatusMessage";
 
 interface EventFormProps {
   initialData: EventFormData;
   submitText: string;
-  onSubmit: (data: EventFormData) => void;
+  // API isteği: başarısız olursa hata fırlatır, form yakalayıp mesaj gösterir
+  onSubmit: (data: EventFormData) => Promise<void>;
 }
 
 function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
   const [data, setData] = useState<EventFormData>(initialData);
   const [errors, setErrors] = useState<EventFormErrors>({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+
+  // disabled düğme bir sonraki render'da devreye girer; aynı anda gelen
+  // ikinci tıklamayı ref hemen durdurur. Çift tıklama tek kayıt oluşturur.
+  const gonderiliyor = useRef(false);
 
   // Tek handleChange bütün alanlara yeter: name'e bakar
   function handleChange(
@@ -21,17 +30,33 @@ function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
     setData({ ...data, [e.target.name]: e.target.value });
   }
 
-  function handleSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (gonderiliyor.current) return;
+
     const found = validateEvent(data);
     setErrors(found);
-    if (Object.keys(found).length === 0) {
-      onSubmit(data);
+    if (Object.keys(found).length > 0) return;
+
+    gonderiliyor.current = true;
+    setSubmitting(true);
+    setSubmitError("");
+
+    try {
+      // Başarılıysa sayfa başka adrese geçer; düğmeyi yeniden açmaya gerek yok
+      await onSubmit(data);
+    } catch (err) {
+      // Hata olursa kullanıcı sayfada kalır, yazdıkları silinmez, düğme yeniden açılır
+      setSubmitError(getErrorMessage(err));
+      gonderiliyor.current = false;
+      setSubmitting(false);
     }
   }
 
   return (
     <form className="form" onSubmit={handleSubmit} noValidate>
+      {submitError && <ErrorMessage message={submitError} />}
+
       <p>
         <label htmlFor="title">Etkinlik adı</label>
         <input
@@ -56,7 +81,7 @@ function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
           aria-invalid={errors.category ? true : undefined}
         >
           <option value="">Seçiniz</option>
-          {categories.map((c) => (
+          {CATEGORIES.map((c) => (
             <option key={c} value={c}>
               {c}
             </option>
@@ -126,6 +151,7 @@ function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
           id="description"
           name="description"
           rows={5}
+          maxLength={500}
           value={data.description}
           onChange={handleChange}
           aria-invalid={errors.description ? true : undefined}
@@ -134,7 +160,9 @@ function EventForm({ initialData, submitText, onSubmit }: EventFormProps) {
       </p>
 
       <p>
-        <button type="submit">{submitText}</button>
+        <button type="submit" disabled={submitting}>
+          {submitting ? "Gönderiliyor..." : submitText}
+        </button>
       </p>
     </form>
   );
